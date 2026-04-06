@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="testPelions – a modern vanilla JS web application" />
+    <meta name="theme-color" content="#4f46e5" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="testPelions" />
+    <meta property="og:description" content="testPelions – a modern vanilla JS web application" />
+    <meta property="og:type" content="website" />
+
+    <title>testPelions</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/layout.css" />
+    <link rel="stylesheet" href="src/styles/components.css" />
+    <link rel="stylesheet" href="src/styles/utilities.css" />
+  </head>
+  <body>
+    <!-- Skip to main content for accessibility -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="/" class="site-header__logo" aria-label="testPelions home">
+          <svg
+            class="logo-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 40 40"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="20" cy="20" r="20" fill="var(--color-primary)" />
+            <text
+              x="50%"
+              y="54%"
+              dominant-baseline="middle"
+              text-anchor="middle"
+              fill="#fff"
+              font-size="18"
+              font-weight="700"
+              font-family="sans-serif"
+            >T</text>
+          </svg>
+          <span class="logo-text">testPelions</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="site-nav__list" role="list">
+            <li><a href="#features" class="site-nav__link">Features</a></li>
+            <li><a href="#about" class="site-nav__link">About</a></li>
+            <li>
+              <a
+                href="https://github.com"
+                class="site-nav__link site-nav__link--cta btn btn--sm btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >GitHub</a>
+            </li>
+          </ul>
+
+          <button
+            class="nav-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu" hidden>
+        <ul class="mobile-menu__list" role="list">
+          <li><a href="#features" class="mobile-menu__link">Features</a></li>
+          <li><a href="#about" class="mobile-menu__link">About</a></li>
+          <li>
+            <a
+              href="https://github.com"
+              class="mobile-menu__link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub ↗</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ── Main ───────────────────────────────────────────── -->
+    <main id="main">
+
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <span class="badge badge--primary">v1.0.0 · Production Ready</span>
+            <h1 id="hero-heading" class="hero__title">
+              Welcome to <span class="text-gradient">testPelions</span>
+            </h1>
+            <p class="hero__subtitle">
+              A clean, production-ready boilerplate built with plain HTML, CSS, and
+              JavaScript — no frameworks, no bloat, just fast and maintainable code.
+            </p>
+            <div class="hero__actions">
+              <a href="#features" class="btn btn--primary btn--lg">Explore Features</a>
+              <a href="#about" class="btn btn--ghost btn--lg">Learn More</a>
+            </div>
+          </div>
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero__card card">
+              <pre class="hero__code"><code><span class="token-keyword">import</span> { App } <span class="token-keyword">from</span> <span class="token-string">'./app.js'</span>;
+
+<span class="token-keyword">const</span> app = <span class="token-keyword">new</span> <span class="token-fn">App</span>({
+  target: <span class="token-string">'#root'</span>,
+  debug:  <span class="token-bool">false</span>,
+});
+
+app.<span class="token-fn">init</span>();</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="section" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="features-heading" class="section__title">Features</h2>
+            <p class="section__subtitle">Everything you need to ship fast, right out of the box.</p>
+          </div>
+
+          <ul class="feature-grid" role="list" id="feature-grid">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- Counter Demo Section -->
+      <section id="about" class="section section--alt" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="about-heading" class="section__title">Interactive Demo</h2>
+            <p class="section__subtitle">A simple counter component to showcase JavaScript modules.</p>
+          </div>
+
+          <div class="demo-wrapper">
+            <div class="card demo-card" id="counter-root"></div>
+
+            <div class="card demo-card" id="toast-demo-root">
+              <h3 class="demo-card__title">Notifications</h3>
+              <p class="demo-card__desc">Trigger different toast notification styles.</p>
+              <div class="btn-group">
+                <button class="btn btn--success btn--sm" data-toast="success">Success</button>
+                <button class="btn btn--warning btn--sm" data-toast="warning">Warning</button>
+                <button class="btn btn--danger btn--sm"  data-toast="error">Error</button>
+                <button class="btn btn--ghost btn--sm"   data-toast="info">Info</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p class="site-footer__copy">
+          &copy; <span id="footer-year"></span> testPelions. Built with ♥ and vanilla JS.
+        </p>
+        <ul class="site-footer__links" role="list">
+          <li><a href="#" class="site-footer__link">Privacy</a></li>
+          <li><a href="#" class="site-footer__link">Terms</a></li>
+          <li>
+            <a
+              href="https://github.com"
+              class="site-footer__link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Toast container (managed by JS) -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- App entry point (ES modules) -->
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

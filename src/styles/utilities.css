@@ -1,0 +1,96 @@
+/* ==========================================================================
+   utilities.css — Single-purpose utility classes
+   ========================================================================== */
+
+/* ── Text gradient ─────────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Visually hidden (screen-reader only) ──────────────────────────────── */
+.sr-only {
+  position:    absolute;
+  width:       1px;
+  height:      1px;
+  padding:     0;
+  margin:      -1px;
+  overflow:    hidden;
+  clip:        rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Display ───────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+.flex   { display: flex; }
+.grid   { display: grid; }
+.block  { display: block; }
+.inline { display: inline; }
+
+/* ── Flex helpers ──────────────────────────────────────────────────────── */
+.flex-center  { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col     { flex-direction: column; }
+.flex-wrap    { flex-wrap: wrap; }
+.flex-1       { flex: 1; }
+
+/* ── Spacing ───────────────────────────────────────────────────────────── */
+.mt-auto { margin-top: auto; }
+.mx-auto { margin-inline: auto; }
+
+/* ── Text ──────────────────────────────────────────────────────────────── */
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+.text-right  { text-align: right; }
+.text-muted  { color: var(--color-text-muted); }
+.text-sm     { font-size: var(--text-sm); }
+.text-lg     { font-size: var(--text-lg); }
+.font-bold   { font-weight: var(--font-bold); }
+.font-medium { font-weight: var(--font-medium); }
+.truncate    { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Rounded ───────────────────────────────────────────────────────────── */
+.rounded-sm   { border-radius: var(--radius-sm); }
+.rounded-md   { border-radius: var(--radius-md); }
+.rounded-lg   { border-radius: var(--radius-lg); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* ── Shadow ────────────────────────────────────────────────────────────── */
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* ── Width / Height ────────────────────────────────────────────────────── */
+.w-full   { width: 100%; }
+.h-full   { height: 100%; }
+.min-h-screen { min-height: 100dvh; }
+
+/* ── Overflow ──────────────────────────────────────────────────────────── */
+.overflow-hidden { overflow: hidden; }
+.overflow-auto   { overflow: auto; }
+
+/* ── Cursor ────────────────────────────────────────────────────────────── */
+.cursor-pointer  { cursor: pointer; }
+.cursor-default  { cursor: default; }
+.pointer-events-none { pointer-events: none; }
+
+/* ── Opacity ───────────────────────────────────────────────────────────── */
+.opacity-0   { opacity: 0; }
+.opacity-50  { opacity: 0.5; }
+.opacity-100 { opacity: 1; }
+
+/* ── Transition ────────────────────────────────────────────────────────── */
+.transition      { transition: all var(--transition-base); }
+.transition-fast { transition: all var(--transition-fast); }
+.transition-slow { transition: all var(--transition-slow); }
+
+/* ── Responsive visibility ─────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .hidden-mobile { display: none !important; }
+}
+@media (min-width: 640px) {
+  .hidden-desktop { display: none !important; }
+}

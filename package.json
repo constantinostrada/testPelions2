@@ -1,0 +1,43 @@
+{
+  "name": "testpelions",
+  "version": "1.0.0",
+  "description": "testPelions – a production-ready vanilla HTML/CSS/JS boilerplate",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "npx serve . --listen 3000 --single",
+    "dev": "npx browser-sync start --server --files '**/*.html, src/**/*.css, src/**/*.js' --no-notify --port 3000",
+    "lint": "npx eslint src/**/*.js",
+    "lint:fix": "npx eslint src/**/*.js --fix",
+    "format": "npx prettier --write .",
+    "format:check": "npx prettier --check .",
+    "validate": "npm run lint && npm run format:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "browser-sync": "^3.0.2",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.3.3",
+    "serve": "^14.2.3"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "last 2 Edge versions",
+    "not dead",
+    "> 0.5%"
+  ],
+  "keywords": [
+    "boilerplate",
+    "vanilla-js",
+    "html",
+    "css",
+    "es-modules"
+  ],
+  "license": "MIT"
+}
