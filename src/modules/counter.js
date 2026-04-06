@@ -7,9 +7,10 @@
 
 import { logger } from '../utils/logger.js';
 
-const MIN   = -10;
-const MAX   = 100;
-const STEP  = 1;
+const MIN       = -10;
+const MAX       = 600;
+const STEP      = 1;
+const LARGE_INC = 600;
 
 export function initCounter() {
   const root = document.getElementById('counter-root');
@@ -31,11 +32,12 @@ class Counter {
     this.count = initial;
 
     // DOM refs (set on mount)
-    this._displayEl  = null;
-    this._decBtn     = null;
-    this._incBtn     = null;
-    this._resetBtn   = null;
-    this._progressEl = null;
+    this._displayEl   = null;
+    this._decBtn      = null;
+    this._incBtn      = null;
+    this._inc600Btn   = null;
+    this._resetBtn    = null;
+    this._progressEl  = null;
   }
 
   /** Render and attach to the given container element. */
@@ -45,12 +47,14 @@ class Counter {
     this._displayEl  = container.querySelector('.counter__display');
     this._decBtn     = container.querySelector('[data-action="decrement"]');
     this._incBtn     = container.querySelector('[data-action="increment"]');
+    this._inc600Btn  = container.querySelector('[data-action="increment-600"]');
     this._resetBtn   = container.querySelector('[data-action="reset"]');
     this._progressEl = container.querySelector('.counter__progress-fill');
 
-    this._decBtn.addEventListener('click',   () => this._update(this.count - this.step));
-    this._incBtn.addEventListener('click',   () => this._update(this.count + this.step));
-    this._resetBtn.addEventListener('click', () => this._update(0));
+    this._decBtn.addEventListener('click',    () => this._update(this.count - this.step));
+    this._incBtn.addEventListener('click',    () => this._update(this.count + this.step));
+    this._inc600Btn.addEventListener('click', () => this._update(this.count + LARGE_INC));
+    this._resetBtn.addEventListener('click',  () => this._update(0));
 
     // Keyboard shortcut: +/- keys
     document.addEventListener('keydown', (e) => {
@@ -81,8 +85,9 @@ class Counter {
     this._displayEl.classList.toggle('counter__display--zero',     this.count === 0);
 
     // Button states
-    this._decBtn.disabled = this.count <= this.min;
-    this._incBtn.disabled = this.count >= this.max;
+    this._decBtn.disabled    = this.count <= this.min;
+    this._incBtn.disabled    = this.count >= this.max;
+    this._inc600Btn.disabled = this.count >= this.max;
 
     // Progress bar (maps [min → max] to [0% → 100%])
     const pct = ((this.count - this.min) / (this.max - this.min)) * 100;
@@ -121,8 +126,9 @@ class Counter {
 
       <div class="btn-group counter__controls">
         <button class="btn btn--danger  btn--sm" data-action="decrement" aria-label="Decrement">− Dec</button>
-        <button class="btn btn--ghost   btn--sm" data-action="reset"     aria-label="Reset">Reset</button>
+        <button class="btn btn--ghost   btn--sm" data-action="reset" aria-label="Reset">Reset</button>
         <button class="btn btn--primary btn--sm" data-action="increment" aria-label="Increment">+ Inc</button>
+        <button class="btn btn--success btn--sm" data-action="increment-600" aria-label="Increment by 600">+600</button>
       </div>
     `;
   }
