@@ -35,6 +35,7 @@ class Counter {
     this._decBtn     = null;
     this._incBtn     = null;
     this._resetBtn   = null;
+    this._inc200Btn  = null;
     this._progressEl = null;
   }
 
@@ -46,11 +47,13 @@ class Counter {
     this._decBtn     = container.querySelector('[data-action="decrement"]');
     this._incBtn     = container.querySelector('[data-action="increment"]');
     this._resetBtn   = container.querySelector('[data-action="reset"]');
+    this._inc200Btn  = container.querySelector('[data-action="increment-200"]');
     this._progressEl = container.querySelector('.counter__progress-fill');
 
     this._decBtn.addEventListener('click',   () => this._update(this.count - this.step));
     this._incBtn.addEventListener('click',   () => this._update(this.count + this.step));
     this._resetBtn.addEventListener('click', () => this._update(0));
+    this._inc200Btn.addEventListener('click', () => this._update(this.count + 200));
 
     // Keyboard shortcut: +/- keys
     document.addEventListener('keydown', (e) => {
@@ -83,6 +86,7 @@ class Counter {
     // Button states
     this._decBtn.disabled = this.count <= this.min;
     this._incBtn.disabled = this.count >= this.max;
+    this._inc200Btn.disabled = this.count >= this.max;
 
     // Progress bar (maps [min → max] to [0% → 100%])
     const pct = ((this.count - this.min) / (this.max - this.min)) * 100;
@@ -123,6 +127,7 @@ class Counter {
         <button class="btn btn--danger  btn--sm" data-action="decrement" aria-label="Decrement">− Dec</button>
         <button class="btn btn--ghost   btn--sm" data-action="reset"     aria-label="Reset">Reset</button>
         <button class="btn btn--primary btn--sm" data-action="increment" aria-label="Increment">+ Inc</button>
+        <button class="btn btn--success btn--sm" data-action="increment-200" aria-label="Increment by 200">+200</button>
       </div>
     `;
   }
